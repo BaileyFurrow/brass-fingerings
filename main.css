@@ -1,55 +1,72 @@
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 body {
-    margin: 0;
-    padding: 10px;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  margin: 0;
+  padding: 10px;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 svg {
-    height: 100%;
-    width: 100%;
+  height: 100%;
+  width: 100%;
 }
 #fingering-app {
-    height: 90vh;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    flex: 1;
-    min-height: 0;
-    width: 100%;
+  height: 90vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
 }
 
 #staffArea {
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-    max-width: 500px;
-    margin: 5px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 500px;
+  margin: 5px;
 }
 
 #userInput {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
-    margin: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 5px;
 }
 
 #fingeringArea {
-    max-width: 100%;
-    height: auto;
-    max-height: 25dvh;
+  max-width: 100%;
+  height: auto;
+  max-height: 25dvh;
 }
 
 #buttons {
-    display: block;
+  display: block;
 }
 
-h1, h2 {
-    margin: 5px 0;
+h1,
+h2 {
+  margin: 5px 0;
+}
+
+#keyboardShortcuts {
+  margin: 5px;
+  padding: 5px;
+  border: 1px solid black;
+}
+#keyboardShortcuts summary {
+  cursor: pointer;
+}
+#keyboardShortcuts pre code {
+  border: 1px solid black;
+  padding: 0.1em;
+}
+#keyboardShortcuts pre {
+  display: inline-block;
 }

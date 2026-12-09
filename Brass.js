@@ -79,6 +79,9 @@ document.addEventListener('keydown', e => {
     if (e.code == 'Escape' || e.code == 'ArrowRight') {
         newNote();
     }
+    if (e.code == 'Backspace') {
+        showCorrectNote();
+    }
 });
 document.addEventListener('keyup', e => {
     if (e.code == 'Minus') {
