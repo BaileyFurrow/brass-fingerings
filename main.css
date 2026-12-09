@@ -1,13 +1,55 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 10px;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+svg {
+    height: 100%;
+    width: 100%;
+}
 #fingering-app {
+    height: 90vh;
     display: none;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
 }
 
 #staffArea {
-    /* float: left; */
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 500px;
     margin: 5px;
 }
 
 #userInput {
-    /* float: left; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
     margin: 5px;
+}
+
+#fingeringArea {
+    max-width: 100%;
+    height: auto;
+    max-height: 25dvh;
+}
+
+#buttons {
+    display: block;
+}
+
+h1, h2 {
+    margin: 5px 0;
 }

@@ -2,13 +2,13 @@ console.log("Imported 'Brass.js'");
 
 // TODO: Refactor all JS code to separate file
 
-var inst, instValue;
+var inst, instValue, fingers;
 
 function instSelection() {
     instValue = document.getElementById("instSelect").value;
     inst = BRASS[instValue];
     Staff.drawClef(inst.isTreble);
-    document.getElementById("fingering-app").style.display = "block";
+    document.getElementById("fingering-app").style.display = "flex";
     document.getElementById("instName").innerHTML = inst.getName();
     hornHide(instValue != "horn");
     reset();
@@ -26,26 +26,86 @@ function hornHide(isHidden) {
 let currentNote;
 
 // Fingering Action
+let defaultColor = (elem, finger) => {
+    if (finger) elem.style.fill = "#222222";
+    if (!finger) elem.style.fill = "white";
+}
 let circles = document.getElementById("circles").children;
 for (let i = 0; i < circles.length; i++) {
     let circle = circles[i];
-    let defaultColor = () => {
-        if (fingers[i]) circle.style.fill = "#222222";
-        if (!fingers[i]) circle.style.fill = "white";
-    }
 
     circle.addEventListener("mouseover", () => {
         circle.style.fill = "#787878";
     });
     circle.addEventListener("mouseout", () => {
-        defaultColor();
+        defaultColor(circle, fingers[i]);
     })
 
     circle.addEventListener("click", c => {
         fingers[i] = !fingers[i];
-        defaultColor();
+        defaultColor(circle, fingers[i]);
         });
 }
+
+document.addEventListener('keydown', e => {
+    if (e.code == 'Minus') {
+        fingers[2] = true;
+        defaultColor(circles[2], fingers[2]);
+    }
+    if (e.code == 'Digit0' && inst.getName() != 'Horn') {
+        fingers[1] = true;
+        defaultColor(circles[1], fingers[1]);
+    }
+    if (e.code == 'Digit0' && inst.getName() == 'Horn') {
+        fingers[3] = true;
+        defaultColor(circles[3], fingers[3]);
+    }
+    if (e.code == 'Equal' && inst.getName() != 'Horn') {
+        fingers[3] = true;
+        defaultColor(circles[3], fingers[3]);
+    }
+    if (e.code == 'Equal' && inst.getName() == 'Horn') {
+        fingers[1] = true;
+        defaultColor(circles[1], fingers[1]);
+    }
+    if (e.shiftKey && inst.getName() == 'Horn') {
+        fingers[0] = true;
+        defaultColor(circles[0], fingers[0]);
+    }
+    if (e.code == 'Enter' || e.code == 'Space') {
+        e.preventDefault();
+        checkNote();
+    }
+    if (e.code == 'Escape' || e.code == 'ArrowRight') {
+        newNote();
+    }
+});
+document.addEventListener('keyup', e => {
+    if (e.code == 'Minus') {
+        fingers[2] = false;
+        defaultColor(circles[2], fingers[2]);
+    }
+    if (e.code == 'Digit0' && inst.getName() != 'Horn') {
+        fingers[1] = false;
+        defaultColor(circles[1], fingers[1]);
+    }
+    if (e.code == 'Digit0' && inst.getName() == 'Horn') {
+        fingers[3] = false;
+        defaultColor(circles[3], fingers[3]);
+    }
+    if (e.code == 'Equal' && inst.getName() != 'Horn') {
+        fingers[3] = false;
+        defaultColor(circles[3], fingers[3]);
+    }
+    if (e.code == 'Equal' && inst.getName() == 'Horn') {
+        fingers[1] = false;
+        defaultColor(circles[1], fingers[1]);
+    }
+    if (!e.shiftKey && inst.getName() == 'Horn') {
+        fingers[0] = false;
+        defaultColor(circles[0], fingers[0]);
+    }
+});
 
 function toBinary(list) {
     let a = list.reduce((total, current, i) => total + current * Math.pow(2, i));
