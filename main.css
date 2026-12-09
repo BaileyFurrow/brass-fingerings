@@ -69,4 +69,5 @@ h2 {
 }
 #keyboardShortcuts pre {
   display: inline-block;
+  margin: 5px;
 }
